@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PrintCrea3D | Cotizador 3D</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="manifest"
+          href="manifest.json">
+
+</head>
+
+<body>
+
+<header>
+<img 
+src="img/logo.png" 
+alt="Logo de PrintCrea3D" 
+class="logo-printcrea">
+
+    <h1>PrintCrea3D</h1>
+
+    <p>Cotizador Impresión 3D</p>
+
+</header>
+
+<main>
+
+    <!--======================
+            PIEZAS
+    =======================-->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <h2>Piezas</h2>
+
+            <button id="btnAgregar">
+
+                + Agregar pieza
+
+            </button>
+
+        </div>
+
+        <div id="contenedorPiezas">
+
+            <!-- PIEZA 1 -->
+
+            <div class="pieza">
+
+<div class="pieza-header">
+
+<div class="titulo-pieza">
+
+    <h3>Pieza 1</h3>
+
+    <input
+        type="text"
+        class="nombre-pieza"
+        placeholder="Nombre de la pieza">
+
+</div>
+
+<button
+    class="eliminar"
+    type="button"
+    title="Eliminar pieza">
+
+    🗑
+
+</button>
+
+</div>
+
+
+                <div class="fila">
+
+                    <div>
+
+                        <label>Días</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="dias">
+
+                    </div>
+
+                    <div>
+
+                        <label>Horas</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="horas">
+
+                    </div>
+
+                    <div>
+
+                        <label>Minutos</label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="minutos">
+
+                    </div>
+
+                </div>
+
+                <label>
+
+                    Peso (gramos)
+
+                </label>
+
+                <input
+                    type="number"
+                    min="0"
+                    value="0"
+                    class="peso">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--======================
+        CONFIGURACIÓN
+    =======================-->
+
+    <!--======================
+    CONFIGURACIÓN
+=======================-->
+
+<section class="card">
+
+    <div class="acordeon-header" id="toggleConfiguracion">
+
+        <h2>⚙ Configuración</h2>
+
+        <span id="iconoConfiguracion">▶</span>
+
+    </div>
+
+    <div id="contenidoConfiguracion" class="oculto">
+
+        <label>Precio filamento (COP/kg)</label>
+        <input id="precioFilamento" type="number" value="85000">
+
+        <label>Consumo impresora (W)</label>
+        <input id="consumo" type="number" value="350">
+
+        <label>Precio energía (COP/kWh)</label>
+        <input id="precioEnergia" type="number" value="900">
+
+        <label>Pérdidas filamento (%)</label>
+        <input id="perdidaFilamento" type="number" value="20">
+
+        <label>Pérdidas energía (%)</label>
+        <input id="perdidaEnergia" type="number" value="10">
+
+        <label>Gastos extras (COP)</label>
+        <input id="extras" type="number" value="0">
+
+        <label>Ganancia (%)</label>
+        <input id="ganancia" type="number" value="200">
+
+    </div>
+
+</section>
+<!--======================
+        RESUMEN
+=======================-->
+
+<section class="card">
+
+    <!-- Encabezado desplegable -->
+
+    <div class="acordeon-header" id="toggleResumen">
+
+        <h2>📊 Resumen</h2>
+
+        <span id="iconoResumen">▶</span>
+
+    </div>
+
+    <!-- Contenido cerrado al iniciar -->
+
+    <div id="contenidoResumen" class="oculto">
+
+        <div class="resultado">
+
+            <span>Tiempo total</span>
+
+            <strong id="tiempoTotal">0 h</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Peso total</span>
+
+            <strong id="pesoTotal">0 g</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Filamento</span>
+
+            <strong id="costoFilamento">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Pérdidas filamento</span>
+
+            <strong id="costoPerdidaFilamento">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Energía</span>
+
+            <strong id="costoEnergia">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Pérdidas energía</span>
+
+            <strong id="costoPerdidaEnergia">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Extras</span>
+
+            <strong id="costoExtras">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Costo fabricación</span>
+
+            <strong id="costoFabricacion">$0</strong>
+
+        </div>
+
+        <div class="resultado">
+
+            <span>Ganancia</span>
+
+            <strong id="valorGanancia">$0</strong>
+
+        </div>
+
+    </div>
+
+    <!-- TOTAL: siempre visible -->
+
+    <div class="resultado total">
+
+        <span>TOTAL</span>
+
+        <strong id="precioFinal">$0</strong>
+
+    </div>
+
+    <!-- El botón también permanece visible -->
+
+    <button id="btnCalcular">
+
+        Calcular
+
+    </button>
+
+</section>
+<!--======================
+        HISTORIAL
+=======================-->
+
+<section class="card">
+
+<div class="acordeon-header historial-header">
+
+<div
+    class="historial-titulo"
+    id="toggleHistorial">
+
+    <h2>📋 Historial</h2>
+
+    <span id="iconoHistorial">▶</span>
+
+</div>
+
+<button
+    type="button"
+    id="btnLimpiarHistorial"
+    class="eliminar"
+    title="Eliminar todo el historial">
+
+    🗑
+
+</button>
+
+</div>
+
+<!-- Historial cerrado al iniciar -->
+
+<div id="contenidoHistorial" class="oculto">
+
+    <div id="listaHistorial">
+
+        <p class="historial-vacio">
+
+            Aún no hay cotizaciones guardadas.
+
+        </p>
+
+    </div>
+
+    <!-- Ganancia acumulada -->
+
+    <div class="ganancia-acumulada">
+
+        <span>Ganancia acumulada</span>
+
+        <strong id="gananciaAcumulada">
+
+            $0
+
+        </strong>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
