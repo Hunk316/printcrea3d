@@ -1,0 +1,883 @@
+/*==================================================
+    PrintCrea3D
+    style.css
+==================================================*/
+
+/*=============
+    VARIABLES
+=============*/
+
+:root{
+
+    --color-principal:#ff7b00;
+    --color-principal-hover:#ff9433;
+
+    --fondo:#111827;
+
+    --tarjeta:#1f2937;
+
+    --input:#374151;
+
+    --borde:#4b5563;
+
+    --texto:#ffffff;
+
+    --texto-secundario:#cbd5e1;
+
+    --verde:#22c55e;
+
+    --rojo:#ef4444;
+
+    --radio:16px;
+
+}
+
+/*================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+/*================*/
+
+body{
+
+    background:var(--fondo);
+
+    color:var(--texto);
+
+    font-family:
+
+        "Segoe UI",
+
+        Roboto,
+
+        Arial,
+
+        sans-serif;
+
+}
+
+/*================*/
+
+header{
+
+    padding:30px 20px;
+
+    text-align:center;
+
+}
+
+/*================*/
+
+header h1{
+
+    color:var(--color-principal);
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+/*================*/
+
+header p{
+
+    margin-top:8px;
+
+    color:var(--texto-secundario);
+
+}
+
+/*================*/
+
+main{
+
+    width:95%;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding-bottom:50px;
+
+}
+
+/*================*/
+
+.card{
+
+    background:var(--tarjeta);
+
+    border-radius:18px;
+
+    padding:22px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+
+        0 5px 20px rgba(0,0,0,.35);
+
+}
+
+/*================*/
+
+.card-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+/*================*/
+
+.card h2{
+
+    color:var(--color-principal);
+
+    font-size:24px;
+
+}
+
+/*================*/
+
+.pieza{
+
+    background:#273244;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    margin-bottom:18px;
+
+}
+
+/*================*/
+
+.pieza-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+/*================*/
+
+.pieza-header h3{
+
+    font-size:20px;
+
+}
+
+/*================*/
+
+.fila{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr 1fr;
+
+    gap:12px;
+
+}
+
+/*================*/
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    margin-bottom:8px;
+
+    color:var(--texto-secundario);
+
+    font-size:15px;
+
+}
+
+/*================*/
+
+input{
+
+    width:100%;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--input);
+
+    color:white;
+
+    font-size:17px;
+
+    padding:12px;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+/*================*/
+
+input:focus{
+
+    border:2px solid var(--color-principal);
+
+}
+
+/*================*/
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+}
+
+/*================*/
+
+#btnAgregar{
+
+    background:var(--verde);
+
+    color:white;
+
+    padding:12px 18px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+}
+
+/*================*/
+
+#btnAgregar:hover{
+
+    transform:scale(1.03);
+
+}
+
+/*================*/
+
+.eliminar{
+
+    background:var(--rojo);
+
+    color:white;
+
+    width:42px;
+
+    height:42px;
+
+    font-size:18px;
+
+}
+
+/*================*/
+
+#btnCalcular{
+
+    width:100%;
+
+    height:60px;
+
+    margin-top:25px;
+
+    background:var(--color-principal);
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+#btnCalcular:hover{
+
+    background:var(--color-principal-hover);
+
+}
+
+/*================*/
+
+.resultado{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:12px 0;
+
+    padding-bottom:12px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+/*================*/
+
+.resultado span{
+
+    color:var(--texto-secundario);
+
+}
+
+/*================*/
+
+.resultado strong{
+
+    font-size:18px;
+
+}
+
+/*================*/
+
+.total{
+
+    margin-top:20px;
+
+    padding-top:20px;
+
+    border-top:2px solid var(--color-principal);
+
+    border-bottom:none;
+
+}
+
+/*================*/
+
+.total strong{
+
+    color:var(--verde);
+
+    font-size:34px;
+
+}
+
+/*================*/
+
+@media(max-width:600px){
+
+    .fila{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card-title{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+
+    }
+
+    #btnAgregar{
+
+        width:100%;
+
+    }
+
+}
+/*=========================
+    ACORDEÓN
+=========================*/
+
+.acordeon-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    padding:5px 0;
+
+}
+
+.acordeon-header:hover{
+
+    color:var(--color-principal);
+
+}
+
+.acordeon-header span{
+
+    font-size:24px;
+
+    color:var(--color-principal);
+
+    transition:.35s;
+
+}
+
+#contenidoConfiguracion{
+
+    overflow:hidden;
+
+    max-height:1000px;
+
+    opacity:1;
+
+    transition:
+        max-height .35s ease,
+        opacity .25s ease;
+
+}
+
+#contenidoConfiguracion.oculto{
+
+    max-height:0;
+
+    opacity:0;
+
+    margin-top:0;
+
+}
+/*=====================================
+    ACORDEÓN DEL RESUMEN
+=====================================*/
+
+#contenidoResumen{
+
+    overflow:hidden;
+
+    max-height:1200px;
+
+    opacity:1;
+
+    transition:
+        max-height .40s ease,
+        opacity .25s ease;
+
+}
+
+/* Resumen cerrado al iniciar */
+
+#contenidoResumen.oculto{
+
+    max-height:0;
+
+    opacity:0;
+
+}
+
+/* Separación del total */
+
+#contenidoResumen + .total{
+
+    margin-top:20px;
+
+}
+/*=====================================
+NOMBRE DE LA PIEZA
+=====================================*/
+
+.titulo-pieza{
+
+```
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+flex:1;
+
+min-width:0;
+```
+
+}
+
+.titulo-pieza h3{
+
+```
+white-space:nowrap;
+```
+
+}
+
+.nombre-pieza{
+
+```
+height:42px;
+
+max-width:300px;
+
+flex:1;
+
+margin:0;
+
+font-size:15px;
+```
+
+}
+
+/* Ajuste para pantallas pequeñas */
+
+@media(max-width:600px){
+
+```
+.titulo-pieza{
+
+    align-items:flex-start;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.nombre-pieza{
+
+    max-width:none;
+
+    width:100%;
+
+}
+
+.pieza-header{
+
+    align-items:flex-start;
+
+    gap:12px;
+
+}
+
+}
+/*=====================================
+HISTORIAL
+=====================================*/
+
+#contenidoHistorial{
+
+overflow:hidden;
+
+max-height:1500px;
+
+opacity:1;
+
+transition:
+    max-height .40s ease,
+    opacity .25s ease;
+
+}
+
+#contenidoHistorial.oculto{
+
+max-height:0;
+
+opacity:0;
+
+}
+
+/* Registro individual */
+
+.registro-historial{
+
+background:#273244;
+
+border-radius:14px;
+
+padding:16px;
+
+margin-top:15px;
+
+border-left:4px solid var(--color-principal);
+
+}
+
+/* Nombre de la pieza */
+
+.nombre-historial{
+
+color:var(--texto);
+
+font-size:18px;
+
+font-weight:700;
+
+margin-bottom:12px;
+
+}
+
+/* Filas de información */
+
+.dato-historial{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:15px;
+
+padding:7px 0;
+
+color:var(--texto-secundario);
+
+}
+
+.dato-historial strong{
+
+color:var(--texto);
+
+text-align:right;
+
+}
+
+/* Mensaje sin registros */
+
+.historial-vacio{
+
+color:var(--texto-secundario);
+
+text-align:center;
+
+padding:20px 10px;
+
+
+}
+
+/* Ganancia acumulada */
+
+.ganancia-acumulada{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:20px;
+
+padding:18px 0 0;
+
+border-top:2px solid var(--color-principal);
+
+}
+
+.ganancia-acumulada span{
+
+color:var(--texto-secundario);
+
+font-size:17px;
+
+}
+
+.ganancia-acumulada strong{
+
+color:var(--verde);
+
+font-size:24px;
+}
+
+/=====================================
+CONTROLES DEL HISTORIAL
+=====================================/
+
+/* Encabezado con título y botón */
+
+.historial-header{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:12px;
+
+}
+
+/* Área que abre y cierra el historial */
+
+.historial-titulo{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:12px;
+
+flex:1;
+
+cursor:pointer;
+
+}
+
+.historial-titulo h2{
+
+margin:0;
+
+}
+
+/=====================================
+BOTONES PARA ELIMINAR HISTORIAL
+=====================================/
+
+/* Botón para eliminar todo el historial */
+
+.btn-limpiar-historial{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+width:42px;
+
+height:42px;
+
+min-width:42px;
+
+margin:0;
+
+padding:0;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:
+    transform .2s ease,
+    opacity .2s ease;
+
+}
+
+/* Botón para eliminar una cotización */
+
+.btn-eliminar-registro{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+width:42px;
+
+height:42px;
+
+min-width:42px;
+
+margin:0;
+
+padding:0;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:
+    transform .2s ease,
+    opacity .2s ease;
+
+}
+
+/* Efecto al pasar el cursor */
+
+.btn-limpiar-historial,
+
+.btn-eliminar-registro{
+
+transform:scale(1.05);
+
+opacity:.85;
+
+}
+
+/* Efecto al presionar */
+
+.btn-limpiar-historial,
+
+.btn-eliminar-registro{
+
+transform:scale(.95);
+
+}
+
+/* Ajuste para pantallas pequeñas */
+
+@media(max-width:500px){
+
+.btn-limpiar-historial{
+
+    min-width:auto;
+
+    padding:9px 10px;
+
+    font-size:12px;
+
+}
+
+}
+/=====================================
+LOGO PRINTCREA3D
+=====================================/
+
+.logo-printcrea{
+
+display:block;
+
+width:150px;
+
+max-width:70%;
+
+height:auto;
+
+margin:18px auto 14px;
+
+object-fit:contain;
+
+}

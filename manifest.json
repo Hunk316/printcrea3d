@@ -1,0 +1,25 @@
+{
+"name": "PrintCrea3D - Calculadora de Costos",
+"short_name": "PrintCrea3D",
+"description": "Calculadora de costos para impresión 3D",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"background_color": "#111827",
+"theme_color": "#111827",
+"orientation": "portrait-primary",
+"icons": [
+{
+"src": "img/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "img/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
+}
